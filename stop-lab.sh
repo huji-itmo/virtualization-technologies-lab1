@@ -1,0 +1,2 @@
+vboxmanage controlvm WS_Grigorev_David_Vladimirovich_win poweroff
+vboxmanage controlvm WS_Grigorev_David_Vladimirovich_ubuntu acpipowerbutton

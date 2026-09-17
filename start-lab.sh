@@ -1,0 +1,2 @@
+vboxmanage startvm WS_Grigorev_David_Vladimirovich_win
+vboxmanage startvm WS_Grigorev_David_Vladimirovich_ubuntu
