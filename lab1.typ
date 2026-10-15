@@ -4,7 +4,7 @@
 #show: report
 
 #title-page(
-  subject: "Компьютерные сети",
+  subject: "Теория виртуализации",
   work-type: "Лабораторная работа",
   work-number: "1",
   student-name: "Григорьев Давид Владимирович",
@@ -534,4 +534,3 @@ vboxmanage controlvm WS_Grigorev_David_Vladimirovich_ubuntu acpipowerbutton
    Additions).
 6. Освоены команды VBoxManage для управления ВМ из командной строки.
 7. Созданы скрипты автоматизации запуска и остановки ВМ.
-8. 

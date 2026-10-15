@@ -18,7 +18,7 @@
 //   \ref -> только номер                       show ref: set ref(supplement: none)
 //   itemize/enumerate                          set list(marker:), set enum(numbering:)
 //   booktabs                                   set table(stroke: none) + table.hline
-//   caption                                    figure(caption: ..) (локализуется: «Рис.», «Таблица»)
+//   caption                                    figure(caption: ..) («Рисунок», «Таблица»)
 //   minted                                     raw с указанием языка
 //   \tableofcontents                           outline(title: [Содержание])
 //
@@ -96,6 +96,11 @@
   // при 12pt это 5.4pt: \section 3.5ex/2.3ex, \subsection 3.25ex/1.5ex.
   let k = size / 12pt
   set heading(numbering: "1.1")
+  show heading: it => {
+    // заголовки — заглавными буквами, по центру, без точки
+    set align(center)
+    upper(it)
+  }
   show heading: set par(justify: false)
   show heading.where(level: 1): set text(size: p.heading-sizes.at(0), weight: "bold")
   show heading.where(level: 2): set text(size: p.heading-sizes.at(1), weight: "bold")
@@ -118,6 +123,7 @@
 
   // ── booktabs: линейки задаются явно через table.hline ──────────────────────
   set table(stroke: none, inset: (x: 6pt, y: 4pt))
+  show figure.where(kind: image): set figure(supplement: [Рисунок])
 
   // ── minted: моноширинный код ───────────────────────────────────────────────
   show raw: set text(font: mono-fonts, size: 0.9em)
