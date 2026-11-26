@@ -13,7 +13,7 @@
 //   indentfirst + \parskip=0pt                 par(first-line-indent: .., spacing: leading)
 //   \baselineskip=14.5pt (12pt)                par(leading: 0.5535em)
 //   titlesec[pagestyles,raggedright]           show heading: set par(justify: false)
-//   article.cls \Large/\large/\normalsize      размеры заголовков 1.44em/1.2em/1em
+//   article.cls \Large/\large/\normalsize      размеры заголовков 17.28pt/14.4pt/12pt
 //   hyperref (linkcolor=black,urlcolor=blue)   show link: it => ...
 //   \ref -> только номер                       show ref: set ref(supplement: none)
 //   itemize/enumerate                          set list(marker:), set enum(numbering:)
@@ -50,7 +50,7 @@
     leading: 0.5535em,                                          // \baselineskip 14.5pt
     indent: 1.25em,                                             // \parindent 15pt
     numbering: none,                                            // \pagestyle{empty}
-    heading-sizes: (1.44em, 1.2em, 1em),                        // \Large / \large / \normalsize
+    heading-sizes: (17.28pt, 14.4pt, 12pt),                     // article 12pt: \Large / \large / \normalsize
   ),
   gost: (
     font: times-fonts,
@@ -60,7 +60,7 @@
     indent: 1.25cm,                                             // абзацный отступ 5 знаков
     // нумерация сквозная снизу по центру, на титульном листе номер не ставится
     numbering: (..n) => if n.pos().at(0) == 1 { none } else { numbering("1", n.pos().at(0)) },
-    heading-sizes: (1.2em, 1.1em, 1em),
+    heading-sizes: (17.28pt, 14.4pt, 12pt),                     // размеры как в article 12pt
   ),
 )
 
@@ -97,9 +97,9 @@
   let k = size / 12pt
   set heading(numbering: "1.1")
   show heading: it => {
-    // заголовки — заглавными буквами, по центру, без точки
-    set align(center)
-    upper(it)
+    // заголовки — в исходном регистре, слева, без точки
+    set align(left)
+    it
   }
   show heading: set par(justify: false)
   show heading.where(level: 1): set text(size: p.heading-sizes.at(0), weight: "bold")

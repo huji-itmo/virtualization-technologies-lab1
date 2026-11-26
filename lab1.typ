@@ -9,7 +9,7 @@
   work-number: "1",
   student-name: "Григорьев Давид Владимирович",
   student-group: "Р3415",
-  reviewer-name: "к.т.н.
+  reviewer-name: "к.т.н.,
   доцент
   Белозубов Александр Владимирович",
   city: "Санкт-Петербург",
@@ -534,3 +534,32 @@ vboxmanage controlvm WS_Grigorev_David_Vladimirovich_ubuntu acpipowerbutton
    Additions).
 6. Освоены команды VBoxManage для управления ВМ из командной строки.
 7. Созданы скрипты автоматизации запуска и остановки ВМ.
+
+#pagebreak()
+= Дополнительное задание: добавление диска G в Windows
+
+*Задание:* добавить к виртуальной машине Windows дополнительный виртуальный
+жёсткий диск и назначить ему в гостевой ОС букву G.
+
+== Выполнение
+
+В настройках носителей виртуальной машины
+`WS_Grigorev_David_Vladimirovich_win` к контроллеру SATA подключён
+дополнительный диск `win_g_drive.vdi` объёмом 5 ГБ. Диск имеет формат VDI
+с фиксированным выделением места и подключён к порту SATA 2.
+
+#figure(
+  image("screenshots/win-g-drive-storage.png", width: 100%),
+  caption: [Подключение дополнительного виртуального диска к Windows-ВМ],
+) <screenshot-win-g-drive-storage>
+
+В гостевой Windows дополнительному тому назначена буква G. Том отображается
+в Проводнике как `New Volume (G:)` и доступен для хранения файлов.
+
+#figure(
+  image("screenshots/win-g-drive-capacity.png", width: 100%),
+  caption: [Том G в Проводнике Windows: объём 4,98 ГБ, свободно 4,95 ГБ],
+) <screenshot-win-g-drive-explorer>
+
+Таким образом, дополнительный виртуальный диск подключён к Windows-ВМ
+и доступен в гостевой ОС под буквой G. Задание выполнено.
